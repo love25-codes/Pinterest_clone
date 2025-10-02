@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinterest</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container{
+             display: flex;
+             justify-content: flex-start;
+             background-color: black;
+             padding: 11px;
+        }
+        .logo-container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+        }
+        .bar{
+            width:100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .button{
+            display: flex;
+        }
+        .bar-container{
+            padding: 10px;
+            margin: 2px;
+            justify-content: space-between;
+            color: white;
+        }
+        .button{
+            /* margin: 12px; */
+            font-size: large;
+            padding-left: 5px 5px;
+            
+        }
+        .log-in{
+            padding: 13px;
+            margin: 5px;
+            border: 2px solid white;
+            text-align: center;
+            color: white;
+            border-radius: 15px;
+            font-family:  Tahoma, sans-serif;
+            background-color: rgb(250, 0, 0);
+        }
+        .log-in:hover{
+            background-color: rgb(174, 14, 14);
+          
+            box-shadow: -1px -1px 7px 2px rgb(232, 225, 225);
+            transform: scale(1.07);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+        .sign-up{
+            padding: 13px;
+            text-align: center;
+            margin: 5px;
+            border-radius: 12px;
+        
+            font-family: Tahoma, sans-serif;
+            background-color: rgba(211, 211, 211, 0.961);
+        }
+        .sign-up:hover{
+            background-color: rgba(161, 153, 153, 0.977);
+            transform: scale(1.07);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+        .ab , .bu , .cr , .ne{
+            margin-right: 5px;
+            font-size: 18px;
+            padding: 10px;
+            font-family: sans-serif;
+        }
+        .ab:hover , .bu:hover , .cr:hover , .ne:hover{
+            background-color: rgba(239, 234, 234, 0.427);
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .explore{
+                color: white;
+                margin-left: 15px;
+            font-family: sans-serif;
+                padding: 10px;
+        }
+        .explore:hover{
+            background-color: rgba(206, 191, 191, 0.648);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .pinterest{
+            font-size: 25px;
+            color: rgb(255, 0, 0);
+            font-weight: 600;
+            font-family: 'Lucida Sans';
+        }
+         .content{
+            display: flex;
+            justify-content: space-between;
+        }
+        .content-1{
+            /* background-color: beige; */
+            background-image:url(https://images.fineartamerica.com/images-medium-large/amazing-pink-sky-sherri-meikle.jpg);
+            background-repeat: no-repeat;
+            background-size: 968px 899px ;
+            width: 80%;
+           
+        } 
+        .idea{
+            font-size: 74px;
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           height: 753px;
+           font-weight: bold;
+           font-family:Arial, Helvetica, sans-serif;
+           color: white;
+        }
+        .content-2{
+            background: linear-gradient(150deg , rgb(231, 19, 54), rgb(108, 4, 108));
+            border-left: 3px solid black;
+        }
+        
+        .form{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 530px;
+           padding: 160px;
+           margin-right: 15px;
+           height: 753px;
+            
+        }
+        .email , .password{
+            color: white;
+            width: 200px;
+            display: flex;
+           justify-content: flex-start;
+           padding: 2px;
+           margin: 7px;
+           font-size: 20px;
+           font-family: 'Gill Sans', 'Gill Sans MT';
+        }
+        .welcome{
+            color: white;
+            font-family: Courier, monospace;
+            font-size: 40px;
+            text-align: center;
+            
+        }
+        .e-button, .p-button{
+              padding: 9px;
+              width: 200px;
+        } 
+        .forgot{
+            width: 178px;
+            font-size: 14px;
+            text-align: left;
+            margin-top: 2px;
+            color: rgb(126, 126, 255);
+        }
+        .log{
+            border: 2px solid black;
+            margin-top: 19px;
+            padding: 8px;
+            width: 200px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: white;
+            background-color: red;
+            border-radius: 10px;
+            font-size: 19px;
+        }
+        .log:hover{
+            background-color: rgb(210, 26, 26);
+            cursor: pointer;
+        }
+            .extra{
+                width:360px;
+                text-align: center;
+                color: grey;
+                padding-top: 5px;
+            }
+            input[type="email"]:hover,input[type="password"]:hover  {
+                           outline: none;
+                           border-color: red;
+                            box-shadow: -1px -1px 7px 2px rgb(244, 21, 21);
+            }
+            input[type="email"],input[type="password"]{
+                border-color: red;
+                border-radius: 4px;
+            }
+            .page-2{
+                padding: 12px;
+                height: 830px;
+                background: linear-gradient(270deg , blue, green);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            .p2c-container{
+                width: 100%;
+                display: flex;
+                height: 550px;
+                margin: 115px;
+                 overflow-x: auto;
+                 transition-behavior: smooth;  
+                 background-color: black;
+                 padding: 9px;
+            }
+            .p2c-container::-webkit-scrollbar{
+                display: none;
+            }
+            .get{
+               
+                width: 100%;
+                padding-top: 90px;
+                text-align: center;
+                font-size: 55px;
+                font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                font-weight: bold;
+                color: white;
+            }
+            .p2c{
+                border: 3px solid red;
+                width: 250px;
+                border-radius: 4px;
+                display: flex;
+                margin: 8px;
+                flex: 0 0 250px; 
+              
+            }
+            .p2c:hover{
+                transform: scale(1.07);
+                transition: transform 0.2s ease;
+                box-shadow: -1px -1px 7px 5px rgb(251, 0, 0);
+                cursor: pointer;
+            }
+            #idea{
+                color: rgb(221, 20, 20);
+            }
+            .b5{
+                background-image: url(https://img.freepik.com/premium-photo/idly-sambar-idli-with-sambhar-green-red-chutney-popular-south-indian-breakfast_999766-2544.jpg?w=740);
+               background-position: center;
+               background-repeat: no-repeat;
+               background-size: 450px 410px; 
+            }
+            .b4{
+                background-image: url(https://thafd.bing.com/th/id/OIP.-dE9HPFc8g_pmyiRhlUE4gHaLB?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3);
+               background-position: center;
+               background-repeat: no-repeat;
+               background-size: 300px 410px; 
+            }
+            .b1{
+                background-image: url(https://i.etsystatic.com/13843794/r/il/de7d31/2943509978/il_fullxfull.2943509978_55nl.jpg);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 375px 410px; 
+            }
+            .b6{
+                background-image: url(https://i.pinimg.com/originals/43/01/65/4301654861dc2ba0241927027b936c57.jpg);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 395px 410px; 
+            }
+            .b3{
+                background-image: url(https://img.freepik.com/premium-photo/stacked-packed-best-sandwiches-around_1304616-5518.jpg);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 300px 410px; 
+            }
+             .b2{
+                background-image: url(https://i.pinimg.com/originals/f6/df/6c/f6df6cc1c633df81b92a2f4dc504dfac.jpg);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 348px 410px; 
+            }
+            .b9{
+                background-image: url(https://i.pinimg.com/736x/c3/83/63/c383631c179dd156e5d6ae1809e3597a.jpg);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 302px 410px; 
+            }
+            .b10{
+                background-image: url(https://www.peopleareculture.com/wp-content/uploads/2023/03/Green-Long-Choli-A-Line-Lehenga.webp);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 300px 410px; 
+            }
+            .b7{
+                background-image: url(https://i.pinimg.com/736x/15/0c/c0/150cc0e1a47299ce346c7d9aeebc47a7.jpg);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 400px 410px; 
+            }
+            .b8{
+                background-image: url(https://m.media-amazon.com/images/I/61CHK6romKS.jpg);
+               background-position:center;
+               background-repeat: no-repeat;
+               background-size: 355px 410px; 
+            }
+            .page-3 {
+                padding: 12px;
+                height: 830px;
+            background: linear-gradient(250deg, red , yellow );
+                display: flex;
+                
+            }
+            .chicken{
+                width: 600px;
+                height: 590px;
+                border: 2px solid black;
+                margin: 60px;
+                margin-left: 90px;
+                margin-top: 99px;
+                background-image: url(https://as1.ftcdn.net/v2/jpg/07/36/72/14/1000_F_736721459_K4LaVrWQcQEABTgRR7mUyN5cQ9fsmgjD.jpg);
+                
+                background-repeat: no-repeat;
+                background-size: 600px 590px;
+                border-radius: 45px;
+                border: 3px solid black;
+            }
+            .chicken:hover{
+                transform: scale(1.05);
+                transition: transform 0.2s ease;
+                 box-shadow: -1px -1px 7px 9px rgb(251, 0, 0);
+            }
+            .side{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 600px;
+                
+            }
+            .search{
+                /* border: 2px solid black; */
+                width: 500px;
+                padding-right: 15px;
+                text-align: center;
+                font-size: 46px;
+                margin-bottom: 28px;
+                font-family:Verdana, Geneva, Tahoma;
+                font-weight: bold;
+                
+            }
+            .search-cont{
+                text-align: center;
+                font-size: 30px;
+                font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+                margin-bottom: 20px;
+                color: rgb(108,14,14);
+            }
+            .explore2{
+                border: 2px solid red;
+                width: 100px;
+                text-align: center;
+                padding: 8px;
+                font-size: 18px;
+                border-radius: 4px;
+                color: white;
+                background-color: rgb(255, 0, 0);
+                border: 2px solid black;
+                font-family:  Georgia, Times, 'Times New Roman', serif;
+            }
+            .explore2:hover{
+                cursor: pointer;
+                background-color: rgb(180, 4, 4);
+            }
+            .page-4{
+                         padding: 40px;
+                height: 830px;
+            background: linear-gradient(180deg, rgb(22, 188, 108) , rgba(0, 255, 200, 0.603) );
+                display: flex;
+                
+            }
+            .side2{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 600px;
+            }
+            .search2{
+                /* border: 2px solid black; */
+                width: 500px;
+                padding-right: 15px;
+                text-align: center;
+                font-size: 46px;
+                margin-bottom: 28px;
+                font-family:Verdana, Geneva, Tahoma;
+                color: rgb(12, 64, 12);
+                font-weight: bold;
+                
+            }
+            .search-cont2{
+                text-align: center;
+                font-size: 30px;
+                font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+                margin-bottom: 20px;
+                color: rgb(3, 36, 13);
+            }
+            .explore22{
+                border: 2px solid rgb(12, 127, 33);
+                width: 100px;
+                text-align: center;
+                padding: 8px;
+                font-size: 18px;
+                border-radius: 4px;
+                color: white;
+                background-color: rgb(3, 118, 24);
+                border: 2px solid black;
+                font-family:  Georgia, Times, 'Times New Roman', serif;
+            }
+            .explore22:hover{
+                cursor: pointer;
+                background-color: rgb(2, 53, 27);
+            }
+            .decor{
+                width: 600px;
+                height: 590px;
+                border: 2px solid black;
+                margin: 60px;
+            
+                margin-top: 99px;
+                background-image: url(https://img.ltwebstatic.com/images3_spmp/2023/10/28/6a/1698463130dabeb59691d73917a509b486e3e776ae_thumbnail_900x.jpg);
+                
+                background-repeat: no-repeat;
+                background-size: 595px 650px;
+                border-radius: 150px;
+                border: 3px solid black;
+            }
+            .decor:hover{
+                transform: scale(1.05);
+                transition: transform 0.2s ease;
+                 box-shadow: -1px -1px 7px 9px rgb(8, 75, 37);
+            }
+            .page-5 {
+                /* padding: 12px; */
+                height: 830px;
+            background: linear-gradient(250deg, rgb(201, 105, 145) );
+                display: flex;
+                
+            }
+            .face{
+                width: 750px;
+                background-image: url(https://img.freepik.com/free-photo/woman-bright-beret-paints-her-lips-with-red-lipstick-girl-lilac-blouse-posing-pink-background_197531-17566.jpg?t=st=1731047358~exp=1731050958~hmac=df43609f7b02bbb7ef0d2aa6abab57eec31ae4084f677d288f159ec89a1027da&w=996);
+                background-repeat: no-repeat;
+                background-size: 990px 826px;
+            }
+            
+            .side222{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 600px;
+                margin-left: 55px;
+                
+            }
+            .search222{
+                width: 500px;
+                padding-right: 15px;
+                text-align: center;
+                font-size: 46px;
+                margin-bottom: 28px;
+                font-family:Verdana, Geneva, Tahoma;
+                font-weight: bold;
+                color: rgb(136, 0, 75);
+                
+            }
+            .search-cont222{
+                text-align: center;
+                font-size: 30px;
+                font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+                margin-bottom: 20px;
+                color: rgb(108, 4, 78);
+            }
+            .explore222{
+                border: 2px solid red;
+                width: 100px;
+                text-align: center;
+                padding: 8px;
+                font-size: 18px;
+                border-radius: 4px;
+                color: white;
+                background-color: rgb(171, 14, 139);
+                border: 2px solid black;
+                font-family:  Georgia, Times, 'Times New Roman', serif;
+            }
+            .explore222:hover{
+                cursor: pointer;
+                background-color: rgb(121, 10, 103);
+            }
+            .footer{
+                width: 100%;
+                height: 100px;
+                background-color: black;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .footer-cont{
+                font-size: 21px;
+                font-family: 'Lucida Sans';
+                font-weight: bold;
+                color: white;
+
+            }
+           
+
+    </style>
+</head>
+<body>
+   
+    <div class="container">
+        <div class="logo-container">
+            <div class="pinterest">Pinterest</div>
+            <div class="explore"><b>Explore</b></div>
+        </div>
+        <div class="bar">
+            <div class="bar-container">
+               <span class="ab">About</span>
+               <span class="bu">Business</span>
+               <span class="cr">Create</span>
+               <span class="ne">News</span>
+            </div>
+            <div class="button">
+                <div class="log-in">Log In</div>
+                <div class="sign-up">Sign Up</div>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <div class="content-1">
+            <div class="idea">Log in <br>to get your ideas</div> 
+        </div>
+        <div class="content-2">
+              <form action="" class="form">
+                    <h2 class="welcome">Welcome to Pinterest</h2>
+                    <div class="email">Email: </div>
+                    <input type="email" class="e-button" placeholder="email">
+                    <div class="password">Password: </div>
+                    <input type="password" class="p-button" placeholder="passsword">
+                    <div class="forgot">Forgot your password?</div>
+                    <div class="log">Log in</div>
+                    <div class="extra">By continuing, you agree to Pinterest's Terms of Service and acknowledge you've read our Privacy Policy. Notice at collection</div>
+                    
+              </form>
+        </div>
+    </div>
+    <div class="page-2">
+        <div class="get">Get Your <span id="idea">Ideas</span> Here...</div>
+        <div class="p2c-container">
+              <div class="p2c b1"></div>
+               <div class="p2c b2"></div>
+               <div class="p2c b3"></div>
+              <div class="p2c b4"></div>
+              <div class="p2c b5"></div>
+              <div class="p2c b6"></div>
+               <div class="p2c b7"></div>
+                <div class="p2c b8"></div>
+                 <div class="p2c b9"></div>
+                 <div class="p2c b10"></div>
+        </div>
+    </div>
+    <div class="page-3">
+        <div class="chicken">
+          
+        </div>
+        <div class="side">
+               <div class="search">Search for an Idea</div>
+               <div class="search-cont">What do you want to try next? Think of something you’re into—like “easy chicken dinner”—and <br>see what you find.</div>
+               <div class="explore2">Explore</div>
+        </div>
+    </div>
+    <div class="page-5">
+        <div class="face">
+          
+        </div>
+        <div class="side222">
+               <div class="search222">See it, make it, <br>try it, do it</div>
+               <div class="search-cont222">The best part of Pinterest is discovering new things and ideas from people around the world.</div>
+               <div class="explore222">Explore</div>
+        </div>
+    </div>
+    <div class="page-4">
+        
+        <div class="side2">
+               <div class="search2">Save Ideas you like !</div>
+               <div class="search-cont2">Collect your favorites so you can get back to them later</div>
+               <div class="explore22">Explore</div>
+        </div>
+        <div class="decor">
+        </div>
+    </div>
+    <div class="footer">
+          <div class="footer-cont">~ <u>Made by Lovepreet Kaur</u></div>
+    </div>
+</body>
+</html>
